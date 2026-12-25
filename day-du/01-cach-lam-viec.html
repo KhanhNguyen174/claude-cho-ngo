@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>1. Claude Code làm việc thế nào</title>
+<meta name="description" content="Mở được dự án mẫu, giao một việc và biết mình đang cho phép điều gì">
+<meta name="robots" content="noindex, nofollow">
+<meta name="color-scheme" content="light dark">
+<script>(function(d){try{var t=localStorage.getItem('ngo.nen'),c=localStorage.getItem('ngo.co')}catch(e){}if(t)d.dataset.theme=t;if(c)d.dataset.co=c})(document.documentElement)</script>
+<link rel="stylesheet" href="../fonts/fonts.css">
+<link rel="stylesheet" href="../css/trang.css">
+<link rel="icon" href="../css/bia.svg" type="image/svg+xml">
+<script defer src="../js/trang.js"></script>
+</head>
+<body class="day-du bai">
+<a class="nhay" href="#chinh">Bỏ qua tới nội dung</a>
+<header class="dau"><a class="hieu" href="../index.html">Claude cho người làm NGO</a><a class="ve-khoa" href="index.html">Khoá Đầy đủ</a><span class="day"></span>
+<button type="button" id="co" aria-label="Đổi cỡ chữ">A+</button><button type="button" id="nen" aria-label="Đổi nền sáng hoặc tối"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19.5 14.5A7.5 7.5 0 0 1 9.5 4.5a7.5 7.5 0 1 0 10 10z"/></svg></button></header>
+<main id="chinh">
+<div class="bang"><div><p class="vi-tri">Bài 1 trên 15, 30 phút</p><h1>Claude Code làm việc thế nào</h1><p><b>Học xong:</b> Mở được dự án mẫu, giao một việc và biết mình đang cho phép điều gì.</p></div></div>
+<div class="hai-cot"><nav class="muc" aria-label="Trong bài này"><h2>Trong bài này</h2><ul><li><a href="#mo-du-an-mau">Mở dự án mẫu</a></li><li><a href="#bon-khai-niem">Bốn khái niệm</a></li><li><a href="#che-do-quyen">Chế độ quyền</a></li><li><a href="#lenh-dung-hang-ngay">Lệnh dùng hằng ngày</a></li><li><a href="#thuc-hanh">Thực hành</a></li></ul></nav>
+<article data-trang="day-du/01-cach-lam-viec"><div class="tep"><h2>File thực hành</h2><ul><li><a href="../tai-ve/bo-thuc-hanh.zip" download>bo-thuc-hanh.zip</a></li></ul></div>
+<p>Claude trên web trả lời câu hỏi. <strong>Claude Code làm việc trong một thư mục trên máy bạn</strong>: đọc file, chạy lệnh, tạo file mới, rồi tự xem kết quả để làm tiếp. Tên có chữ &quot;Code&quot; vì nó sinh ra cho lập trình, nhưng một thư mục toàn Word, Excel, PDF cũng là một dự án.</p>
+<h2 id="mo-du-an-mau">Mở dự án mẫu</h2>
+<ol>
+<li>Tải <a href="../tai-ve/bo-thuc-hanh.zip">bộ thực hành</a>, giải nén vào một chỗ dễ nhớ.</li>
+<li>Mở Claude Code trong thư mục <code>du-an-mau</code>:
+<ul>
+<li><strong>Ứng dụng máy tính:</strong> vào phần Code, chọn mở thư mục, trỏ tới <code>du-an-mau</code>.</li>
+<li><strong>Terminal:</strong> chạy hai lệnh dưới đây, thay đường dẫn cho đúng.</li>
+</ul>
+</li>
+</ol>
+<div class="ma"><pre tabindex="0"><code>cd ~/Downloads/bo-thuc-hanh/du-an-mau
+claude</code></pre><button class="chep" type="button">Chép</button></div><p>Lần đầu mở, Claude Code hỏi bạn có tin thư mục này không. Thư mục có thể chứa lệnh tự chạy, nên chỉ chọn &quot;có&quot; với thư mục mình biết nguồn gốc. Bạn có thể xem trước thư mục ẩn <code>.claude</code>: trên Mac nhấn <code>Command + Shift + .</code> trong Finder, trên Windows bật Hidden items trong thẻ View.</p>
+<div class="giay"><p class="noi">Thư mục này có gì? Mỗi file dùng để làm gì? Chưa sửa gì cả.</p><button class="chep" type="button">Chép câu này</button></div><h2 id="bon-khai-niem">Bốn khái niệm</h2>
+<table class="xep"><thead>
+<tr>
+<th>Khái niệm</th>
+<th>Là gì</th>
+<th>Trong việc của bạn</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-l="Khái niệm"><strong>Phiên</strong> (session)</td>
+<td data-l="Là gì">Một cuộc làm việc, có bắt đầu và kết thúc</td>
+<td data-l="Trong việc của bạn">Mỗi báo cáo hoặc mỗi bài chấm một phiên</td>
+</tr>
+<tr>
+<td data-l="Khái niệm"><strong>Ngữ cảnh</strong> (context)</td>
+<td data-l="Là gì">Tất cả những gì Claude đang nhớ trong phiên</td>
+<td data-l="Trong việc của bạn">Đọc 20 bài một lúc thì đầy, chất lượng giảm</td>
+</tr>
+<tr>
+<td data-l="Khái niệm"><strong>Công cụ</strong> (tool)</td>
+<td data-l="Là gì">Read, Edit, Write, Bash...</td>
+<td data-l="Trong việc của bạn">Đọc PDF, sửa ghi chú, chạy lệnh tạo file Word</td>
+</tr>
+<tr>
+<td data-l="Khái niệm"><strong>Chế độ quyền</strong></td>
+<td data-l="Là gì">Việc nào Claude phải hỏi bạn</td>
+<td data-l="Trong việc của bạn">Dữ liệu nhạy cảm thì để hỏi từng bước</td>
+</tr>
+</tbody>
+</table>
+<h2 id="che-do-quyen">Chế độ quyền</h2>
+<p>Nhấn <code>Shift + Tab</code> trong terminal để đổi, hoặc chọn cạnh khung chat trong ứng dụng.</p>
+<table class="xep"><thead>
+<tr>
+<th>Chế độ</th>
+<th>Claude được làm</th>
+<th>Dùng khi</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-l="Chế độ"><strong>Manual</strong></td>
+<td data-l="Claude được làm">Đọc tự do; hỏi trước các việc khác</td>
+<td data-l="Dùng khi">Mới học, dữ liệu nhạy cảm</td>
+</tr>
+<tr>
+<td data-l="Chế độ"><strong>Accept edits</strong></td>
+<td data-l="Claude được làm">Tự sửa file, tự chạy một số lệnh quản lý file</td>
+<td data-l="Dùng khi">Đang soạn nháp và ngồi xem</td>
+</tr>
+<tr>
+<td data-l="Chế độ"><strong>Plan</strong></td>
+<td data-l="Claude được làm">Chỉ đọc và lập kế hoạch</td>
+<td data-l="Dùng khi">Việc lớn, chưa rõ cách làm</td>
+</tr>
+<tr>
+<td data-l="Chế độ"><strong>Auto</strong></td>
+<td data-l="Claude được làm">Tự làm, có bộ kiểm tra an toàn chạy nền</td>
+<td data-l="Dùng khi">Việc quen, có bản sao</td>
+</tr>
+</tbody>
+</table>
+<p>Terminal bản mới thường <strong>khởi động sẵn ở Auto</strong>. Trước khi mở thư mục có dữ liệu thật, hãy nhìn dòng cuối màn hình và chuyển sang Manual nếu cần.</p>
+<h2 id="lenh-dung-hang-ngay">Lệnh dùng hằng ngày</h2>
+<table class="xep"><thead>
+<tr>
+<th>Gõ</th>
+<th>Để</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-l="Gõ"><code>@</code> rồi tên file</td>
+<td data-l="Để">Chỉ đúng file cần đọc</td>
+</tr>
+<tr>
+<td data-l="Gõ"><code>/clear</code></td>
+<td data-l="Để">Bắt đầu lại với ngữ cảnh trống khi chuyển việc</td>
+</tr>
+<tr>
+<td data-l="Gõ"><code>/compact</code></td>
+<td data-l="Để">Tóm tắt phiên dài để làm tiếp</td>
+</tr>
+<tr>
+<td data-l="Gõ"><code>/context</code></td>
+<td data-l="Để">Xem ngữ cảnh đã đầy đến đâu</td>
+</tr>
+<tr>
+<td data-l="Gõ"><code>/model</code>, <code>/effort</code></td>
+<td data-l="Để">Đổi mô hình, đổi mức suy nghĩ</td>
+</tr>
+<tr>
+<td data-l="Gõ"><code>Esc</code></td>
+<td data-l="Để">Dừng ngay việc đang làm</td>
+</tr>
+<tr>
+<td data-l="Gõ"><code>claude -c</code></td>
+<td data-l="Để">Mở lại phiên gần nhất (gõ ở terminal, không phải trong Claude)</td>
+</tr>
+</tbody>
+</table>
+<h2 id="thuc-hanh">Thực hành</h2>
+<div class="giay"><p class="noi">Đọc @01-ban-goc/bao-cao-tien-do-quy3.docx và @01-ban-goc/so-lieu-tap-huan.xlsx. Nêu 3 điều quan trọng nhất người quản lý dự án cần biết. Mỗi điều ghi rõ lấy từ file nào.</p><button class="chep" type="button">Chép câu này</button></div><p>Quan sát các dòng công cụ hiện ra khi Claude làm. Word và Excel không phải chữ thuần, nên bạn sẽ thấy nó chạy lệnh để đọc.</p>
+<blockquote>
+<p><strong>Học ngay trong Claude Code:</strong> dự án mẫu có sẵn gia sư. Gõ <code>/hoc day-du 2</code> để học bài 2 theo kiểu hỏi đáp.</p>
+</blockquote>
+<section class="hoi" aria-label="Câu hỏi tự kiểm tra"><h2>Tự kiểm tra</h2><p class="cau">Vừa chấm xong đề cương A, sắp chấm đề cương B. Nên làm gì?</p><div class="chon"><button type="button" data-d="0">Chấm tiếp luôn trong phiên cũ để Claude quen tay</button><button type="button" data-d="1">Gõ /clear hoặc mở phiên mới</button><button type="button" data-d="0">Gõ /compact</button></div><p class="giai" role="status" hidden><b></b> Phiên cũ còn nhận xét về bài A, dễ lẫn sang bài B. /compact chỉ rút gọn, không xoá.</p></section>
+<div class="xong"><button type="button" class="nut" id="da-xong" aria-pressed="false">Đánh dấu đã học xong</button></div>
+<nav class="lien" aria-label="Bài trước và bài sau"><span></span><a href="02-thu-muc-du-an.html"><small>Bài tiếp theo</small>Dựng thư mục dự án mà Claude hiểu được</a></nav></article></div></main>
+<footer><p>Phỏng theo <a href="https://github.com/luongnv89/claude-howto" rel="noopener">claude-howto</a> của luongnv89, giấy phép MIT. Tổ chức, nhân vật và số liệu trong bài thực hành đều hư cấu.</p><p>Trang này không phải sản phẩm của Anthropic.</p></footer>
+</body>
+</html>

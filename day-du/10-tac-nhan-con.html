@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>10. Tác nhân con, thêm người đọc độc lập</title>
+<meta name="description" content="Dùng được người phản biện và người soát số không bị ảnh hưởng bởi cuộc trò chuyện">
+<meta name="robots" content="noindex, nofollow">
+<meta name="color-scheme" content="light dark">
+<script>(function(d){try{var t=localStorage.getItem('ngo.nen'),c=localStorage.getItem('ngo.co')}catch(e){}if(t)d.dataset.theme=t;if(c)d.dataset.co=c})(document.documentElement)</script>
+<link rel="stylesheet" href="../fonts/fonts.css">
+<link rel="stylesheet" href="../css/trang.css">
+<link rel="icon" href="../css/bia.svg" type="image/svg+xml">
+<script defer src="../js/trang.js"></script>
+</head>
+<body class="day-du bai">
+<a class="nhay" href="#chinh">Bỏ qua tới nội dung</a>
+<header class="dau"><a class="hieu" href="../index.html">Claude cho người làm NGO</a><a class="ve-khoa" href="index.html">Khoá Đầy đủ</a><span class="day"></span>
+<button type="button" id="co" aria-label="Đổi cỡ chữ">A+</button><button type="button" id="nen" aria-label="Đổi nền sáng hoặc tối"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19.5 14.5A7.5 7.5 0 0 1 9.5 4.5a7.5 7.5 0 1 0 10 10z"/></svg></button></header>
+<main id="chinh">
+<div class="bang"><div><p class="vi-tri">Bài 10 trên 15, 45 phút</p><h1>Tác nhân con, thêm người đọc độc lập</h1><p><b>Học xong:</b> Dùng được người phản biện và người soát số không bị ảnh hưởng bởi cuộc trò chuyện.</p></div></div>
+<div class="hai-cot"><nav class="muc" aria-label="Trong bài này"><h2>Trong bài này</h2><ul><li><a href="#loi-ich-thuc-te">Lợi ích thực tế</a></li><li><a href="#hai-tac-nhan-co-san">Hai tác nhân có sẵn</a></li><li><a href="#phan-bien-nhieu-goc-nhin">Phản biện nhiều góc nhìn</a></li><li><a href="#viet-tac-nhan-rieng">Viết tác nhân riêng</a></li><li><a href="#thuc-hanh">Thực hành</a></li></ul></nav>
+<article data-trang="day-du/10-tac-nhan-con"><div class="tep"><h2>File thực hành</h2><ul><li><a href="../tai-ve/bo-thuc-hanh.zip" download>bo-thuc-hanh.zip</a></li></ul></div>
+<p>Bạn viết báo cáo cùng Claude suốt hai giờ rồi hỏi &quot;bài này ổn chưa?&quot;. Nó đã tham gia mọi quyết định nên khó nhìn ra lỗi. <strong>Tác nhân con</strong> (subagent) là một Claude khác, bắt đầu với trí nhớ trống, làm một việc rồi báo kết quả.</p>
+<h2 id="loi-ich-thuc-te">Lợi ích thực tế</h2>
+<table class="xep"><thead>
+<tr>
+<th>Tình huống</th>
+<th>Vì sao dùng tác nhân con</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-l="Tình huống">Phản biện bản nháp</td>
+<td data-l="Vì sao dùng tác nhân con">Không biết bạn đã phân vân gì, nên đọc như người ngoài</td>
+</tr>
+<tr>
+<td data-l="Tình huống">Đọc 10 bài</td>
+<td data-l="Vì sao dùng tác nhân con">Mỗi bài một tác nhân, ngữ cảnh chính không bị đầy</td>
+</tr>
+<tr>
+<td data-l="Tình huống">Soát số</td>
+<td data-l="Vì sao dùng tác nhân con">Chỉ làm một việc, không bị cuốn vào sửa câu</td>
+</tr>
+</tbody>
+</table>
+<p>Đổi lại: tốn hạn mức hơn, và tác nhân con <strong>chỉ biết những gì được giao</strong>. Lời giao phải đủ như giao cho người lạ.</p>
+<h2 id="hai-tac-nhan-co-san">Hai tác nhân có sẵn</h2>
+<p>Mở <code>du-an-mau/.claude/agents/soat-so-lieu.md</code>:</p>
+<div class="ma"><pre tabindex="0"><code>---
+name: soat-so-lieu
+description: Đối chiếu mọi con số trong báo cáo với bảng số liệu gốc. Dùng trước khi nộp báo cáo có số liệu.
+tools: Read, Grep, Glob, Bash
+---</code></pre><button class="chep" type="button">Chép</button></div><p>Bên dưới là lời dặn cho tác nhân. Dòng <code>tools</code> không có Edit và Write. Nhưng có Bash, cần để đọc file Word, và Bash vẫn ghi được file. Muốn chắc chắn thì thêm hook ở bài 12.</p>
+<div class="giay"><p class="noi">Dùng tác nhân soat-so-lieu kiểm tra 01-ban-goc/bao-cao-tien-do-quy3.docx với 01-ban-goc/so-lieu-tap-huan.xlsx rồi báo lại bảng kết quả.</p><button class="chep" type="button">Chép câu này</button></div><p>Khi chúng tôi chạy thử, nó tìm đủ 4 chỗ lệch, xác nhận Bảng 1 khớp toàn bộ, và liệt kê riêng những điều <strong>không kiểm được</strong> từ file Excel. Phần cuối này đáng giá nhất.</p>
+<h2 id="phan-bien-nhieu-goc-nhin">Phản biện nhiều góc nhìn</h2>
+<div class="giay"><p class="noi">Cho ba tác nhân đọc @01-ban-goc/de-cuong-nghien-cuu.docx độc lập với nhau, mỗi tác nhân một vai:
+1. Chuyên gia phương pháp: thiết kế có trả lời được câu hỏi không?
+2. Cán bộ thực địa: kế hoạch có làm được ở xã miền núi không?
+3. Thành viên hội đồng đạo đức: người tham gia có được bảo vệ không?
+Tổng hợp thành một bảng: điểm cả ba cùng nêu, điểm chỉ một người nêu, điểm họ mâu thuẫn. Đừng hoà giải mâu thuẫn, để tôi quyết.</p><button class="chep" type="button">Chép câu này</button></div><p>Ba tác nhân cùng nêu một điểm chưa có nghĩa là điểm đó đúng. Chúng cùng một mô hình nên có thể cùng sai. Hãy mở tài liệu gốc.</p>
+<h2 id="viet-tac-nhan-rieng">Viết tác nhân riêng</h2>
+<p>Tạo một file <code>.md</code> trong <code>.claude/agents/</code>, có <code>name</code>, <code>description</code> và lời dặn. Gọi bằng tên như trên, hoặc gõ <code>@</code> rồi chọn tác nhân. Dự án mới dùng một hai lần thì không cần tạo file, chỉ cần nói &quot;cho một tác nhân riêng đọc...&quot;.</p>
+<h2 id="thuc-hanh">Thực hành</h2>
+<ol>
+<li>Tự đọc đề cương, ghi ra 5 lỗi.</li>
+<li>Chạy tác nhân <code>phan-bien</code> với đề cương.</li>
+<li>So hai danh sách với đáp án. Bạn thấy lỗi nào mà nó bỏ sót, và ngược lại?</li>
+</ol>
+<section class="hoi" aria-label="Câu hỏi tự kiểm tra"><h2>Tự kiểm tra</h2><p class="cau">Tác nhân con trả lời lạc đề. Nguyên nhân hay gặp nhất?</p><div class="chon"><button type="button" data-d="0">Mô hình yếu</button><button type="button" data-d="1">Lời giao thiếu bối cảnh, vì nó không đọc được cuộc trò chuyện của bạn</button><button type="button" data-d="0">Chạy cùng lúc quá nhiều tác nhân</button></div><p class="giai" role="status" hidden><b></b> Hãy ghi rõ file nào, câu hỏi nào, kết quả trả về dạng gì.</p></section>
+<div class="xong"><button type="button" class="nut" id="da-xong" aria-pressed="false">Đánh dấu đã học xong</button></div>
+<nav class="lien" aria-label="Bài trước và bài sau"><a href="09-viet.html"><small>Bài trước</small>Viết báo cáo và văn nghiên cứu từ bằng chứng</a><a href="11-ket-noi.html"><small>Bài tiếp theo</small>Kết nối email, Drive và cơ sở dữ liệu học thuật</a></nav></article></div></main>
+<footer><p>Phỏng theo <a href="https://github.com/luongnv89/claude-howto" rel="noopener">claude-howto</a> của luongnv89, giấy phép MIT. Tổ chức, nhân vật và số liệu trong bài thực hành đều hư cấu.</p><p>Trang này không phải sản phẩm của Anthropic.</p></footer>
+</body>
+</html>

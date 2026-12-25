@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>5. Lập kế hoạch, quay lại và giữ phiên bản</title>
+<meta name="description" content="Biết khi nào /rewind cứu được bạn và khi nào không">
+<meta name="robots" content="noindex, nofollow">
+<meta name="color-scheme" content="light dark">
+<script>(function(d){try{var t=localStorage.getItem('ngo.nen'),c=localStorage.getItem('ngo.co')}catch(e){}if(t)d.dataset.theme=t;if(c)d.dataset.co=c})(document.documentElement)</script>
+<link rel="stylesheet" href="../fonts/fonts.css">
+<link rel="stylesheet" href="../css/trang.css">
+<link rel="icon" href="../css/bia.svg" type="image/svg+xml">
+<script defer src="../js/trang.js"></script>
+</head>
+<body class="day-du bai">
+<a class="nhay" href="#chinh">Bỏ qua tới nội dung</a>
+<header class="dau"><a class="hieu" href="../index.html">Claude cho người làm NGO</a><a class="ve-khoa" href="index.html">Khoá Đầy đủ</a><span class="day"></span>
+<button type="button" id="co" aria-label="Đổi cỡ chữ">A+</button><button type="button" id="nen" aria-label="Đổi nền sáng hoặc tối"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19.5 14.5A7.5 7.5 0 0 1 9.5 4.5a7.5 7.5 0 1 0 10 10z"/></svg></button></header>
+<main id="chinh">
+<div class="bang"><div><p class="vi-tri">Bài 5 trên 15, 35 phút</p><h1>Lập kế hoạch, quay lại và giữ phiên bản</h1><p><b>Học xong:</b> Biết khi nào /rewind cứu được bạn và khi nào không.</p></div></div>
+<div class="hai-cot"><nav class="muc" aria-label="Trong bài này"><h2>Trong bài này</h2><ul><li><a href="#ke-hoach-truoc-lam-sau">Kế hoạch trước, làm sau</a></li><li><a href="#quay-lai">Quay lại</a></li><li><a href="#duong-lui-that-cho-word-va-excel">Đường lui thật cho Word và Excel</a></li><li><a href="#con-git-thi-sao">Còn Git thì sao</a></li><li><a href="#thuc-hanh">Thực hành</a></li></ul></nav>
+<article data-trang="day-du/05-ke-hoach-quay-lai"><div class="tep"><h2>File thực hành</h2><ul><li><a href="../tai-ve/bo-thuc-hanh.zip" download>bo-thuc-hanh.zip</a></li></ul></div>
+<h2 id="ke-hoach-truoc-lam-sau">Kế hoạch trước, làm sau</h2>
+<p>Chế độ <strong>Plan</strong> chỉ cho Claude đọc và đề xuất. Dùng khi việc có nhiều bước, nhiều file, hoặc chính bạn chưa rõ mình muốn gì. Bật bằng <code>Shift + Tab</code> hoặc gõ <code>/plan</code>.</p>
+<div class="giay"><p class="noi">/plan Viết báo cáo quý III cho nhà tài trợ từ các file trong 01-ban-goc. Nêu: các bước, file nào dùng ở bước nào, chỗ nào thiếu dữ liệu, chỗ nào cần tôi quyết định.</p><button class="chep" type="button">Chép câu này</button></div><p>Đọc kế hoạch và hỏi ba câu: có bước kiểm tra số liệu không, có động vào bản gốc không, có chỗ nào Claude tự giả định không? Sửa kế hoạch rẻ hơn nhiều so với sửa báo cáo.</p>
+<h2 id="quay-lai">Quay lại</h2>
+<p>Mỗi lần bạn gửi yêu cầu, Claude Code ghi một <strong>mốc</strong> (checkpoint). Gõ <code>/rewind</code> hoặc nhấn <code>Esc</code> hai lần để chọn mốc và khôi phục cuộc trò chuyện, file, hoặc cả hai.</p>
+<p><strong>Điều quan trọng nhất của bài:</strong> <code>/rewind</code> chỉ theo dõi file được sửa bằng công cụ sửa file của Claude.</p>
+<table class="xep"><thead>
+<tr>
+<th>Thay đổi</th>
+<th><code>/rewind</code> có cứu được không</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-l="Thay đổi">Claude sửa <code>.md</code>, <code>.csv</code>, <code>.txt</code> bằng công cụ Edit, Write</td>
+<td data-l="/rewind có cứu được không">Có</td>
+</tr>
+<tr>
+<td data-l="Thay đổi">Claude tạo hay ghi đè <strong>Word, Excel</strong> bằng lệnh hoặc chương trình</td>
+<td data-l="/rewind có cứu được không"><strong>Không</strong></td>
+</tr>
+<tr>
+<td data-l="Thay đổi">Claude chạy lệnh xoá, chuyển, đổi tên file</td>
+<td data-l="/rewind có cứu được không"><strong>Không</strong></td>
+</tr>
+<tr>
+<td data-l="Thay đổi">Tác nhân con sửa file (bài 10)</td>
+<td data-l="/rewind có cứu được không">Thường là không</td>
+</tr>
+<tr>
+<td data-l="Thay đổi">Bạn tự sửa bằng Word</td>
+<td data-l="/rewind có cứu được không">Không, và khôi phục có thể ghi đè phần bạn vừa sửa</td>
+</tr>
+</tbody>
+</table>
+<p>Phần lớn file của bạn là Word và Excel. Vì vậy đừng coi <code>/rewind</code> là đường lui.</p>
+<h2 id="duong-lui-that-cho-word-va-excel">Đường lui thật cho Word và Excel</h2>
+<ol>
+<li><strong>Bản gốc không ai sửa</strong>, nằm trong <code>01-ban-goc</code>.</li>
+<li><strong>Mỗi lần sửa là một file mới</strong>: <code>_v2</code>, <code>_v3</code>.</li>
+<li><strong>Sao lưu ra nơi khác</strong> trước việc lớn: ổ cứng ngoài, hoặc kho lưu trữ của cơ quan có lịch sử phiên bản.</li>
+</ol>
+<div class="giay"><p class="noi">Trước khi làm, chép toàn bộ 02-dang-lam vào _sao-luu/ kèm ngày giờ trong tên thư mục. Xác nhận số file bằng nhau rồi mới bắt đầu.</p><button class="chep" type="button">Chép câu này</button></div><h2 id="con-git-thi-sao">Còn Git thì sao</h2>
+<p>Git lưu lịch sử từng dòng của file chữ, rất hợp với ghi chú <code>.md</code>, bảng <code>.csv</code> và lệnh phân tích. Với Word, Git giữ được phiên bản nhưng không cho thấy khác nhau ở đâu. Bạn dùng Stata, R hoặc viết bằng Markdown thì nên học Git. Nếu chỉ dùng Word thì ba quy tắc trên là đủ.</p>
+<h2 id="thuc-hanh">Thực hành</h2>
+<ol>
+<li>Yêu cầu Claude tạo <code>02-dang-lam/ghi-chu.md</code> gồm 5 dòng, rồi yêu cầu sửa cả 5 dòng.</li>
+<li>Gõ <code>/rewind</code>, khôi phục file về trước lần sửa. Mở file xem đã trở lại chưa.</li>
+<li>Yêu cầu Claude dùng skill <code>sua-word</code> tạo một bản v2 của báo cáo. Gõ <code>/rewind</code>. Kiểm tra xem file v2 còn đó không.</li>
+</ol>
+<p>Bước 3 cho bạn thấy giới hạn bằng mắt mình.</p>
+<section class="hoi" aria-label="Câu hỏi tự kiểm tra"><h2>Tự kiểm tra</h2><p class="cau">Claude vừa chạy lệnh ghi đè lên bao-cao_v2.docx. Bản cũ ở đâu?</p><div class="chon"><button type="button" data-d="0">Trong /rewind</button><button type="button" data-d="0">Trong Thùng rác</button><button type="button" data-d="1">Chỉ còn nếu bạn có bản sao hoặc phiên bản trước</button></div><p class="giai" role="status" hidden><b></b> Lệnh ghi đè không đi qua Thùng rác và /rewind không theo dõi nó.</p></section>
+<div class="xong"><button type="button" class="nut" id="da-xong" aria-pressed="false">Đánh dấu đã học xong</button></div>
+<nav class="lien" aria-label="Bài trước và bài sau"><a href="04-word-excel-pdf.html"><small>Bài trước</small>Word, Excel, PDF trong Claude Code</a><a href="06-skill.html"><small>Bài tiếp theo</small>Skill, biến cách làm của bạn thành một lệnh</a></nav></article></div></main>
+<footer><p>Phỏng theo <a href="https://github.com/luongnv89/claude-howto" rel="noopener">claude-howto</a> của luongnv89, giấy phép MIT. Tổ chức, nhân vật và số liệu trong bài thực hành đều hư cấu.</p><p>Trang này không phải sản phẩm của Anthropic.</p></footer>
+</body>
+</html>

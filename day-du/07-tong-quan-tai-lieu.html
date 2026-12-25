@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>7. Đọc nhiều bài và viết tổng quan</title>
+<meta name="description" content="Có bảng tổng hợp mà mỗi ô chỉ được về trang trong bài gốc">
+<meta name="robots" content="noindex, nofollow">
+<meta name="color-scheme" content="light dark">
+<script>(function(d){try{var t=localStorage.getItem('ngo.nen'),c=localStorage.getItem('ngo.co')}catch(e){}if(t)d.dataset.theme=t;if(c)d.dataset.co=c})(document.documentElement)</script>
+<link rel="stylesheet" href="../fonts/fonts.css">
+<link rel="stylesheet" href="../css/trang.css">
+<link rel="icon" href="../css/bia.svg" type="image/svg+xml">
+<script defer src="../js/trang.js"></script>
+</head>
+<body class="day-du bai">
+<a class="nhay" href="#chinh">Bỏ qua tới nội dung</a>
+<header class="dau"><a class="hieu" href="../index.html">Claude cho người làm NGO</a><a class="ve-khoa" href="index.html">Khoá Đầy đủ</a><span class="day"></span>
+<button type="button" id="co" aria-label="Đổi cỡ chữ">A+</button><button type="button" id="nen" aria-label="Đổi nền sáng hoặc tối"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19.5 14.5A7.5 7.5 0 0 1 9.5 4.5a7.5 7.5 0 1 0 10 10z"/></svg></button></header>
+<main id="chinh">
+<div class="bang"><div><p class="vi-tri">Bài 7 trên 15, 60 phút</p><h1>Đọc nhiều bài và viết tổng quan</h1><p><b>Học xong:</b> Có bảng tổng hợp mà mỗi ô chỉ được về trang trong bài gốc.</p></div></div>
+<div class="hai-cot"><nav class="muc" aria-label="Trong bài này"><h2>Trong bài này</h2><ul><li><a href="#tang-1-moi-bai-mot-phieu">Tầng 1. Mỗi bài một phiếu</a></li><li><a href="#tang-2-bang-tong-hop">Tầng 2. Bảng tổng hợp</a></li><li><a href="#tang-3-viet-theo-y-khong-theo-bai">Tầng 3. Viết theo ý, không theo bài</a></li><li><a href="#tim-bai">Tìm bài</a></li><li><a href="#thuc-hanh">Thực hành</a></li></ul></nav>
+<article data-trang="day-du/07-tong-quan-tai-lieu"><div class="tep"><h2>File thực hành</h2><ul><li><a href="../tai-ve/bo-thuc-hanh.zip" download>bo-thuc-hanh.zip</a></li></ul></div>
+<p>Yêu cầu &quot;tổng quan 20 bài này&quot; trong một lần thường cho ra đoạn văn mượt nhưng khó kiểm tra. Hãy đi qua ba tầng: <strong>phiếu đọc → bảng tổng hợp → bài viết</strong>. Mỗi tầng kiểm tra xong mới lên tầng trên.</p>
+<h2 id="tang-1-moi-bai-mot-phieu">Tầng 1. Mỗi bài một phiếu</h2>
+<div class="giay"><p class="noi">/doc-bai 01-ban-goc/bai-nghien-cuu-mau.pdf</p><button class="chep" type="button">Chép câu này</button></div><p>Skill <code>doc-bai</code> yêu cầu số trang cho mỗi con số, tách hạn chế tác giả tự nêu với hạn chế Claude nhận ra, và tìm chỗ tóm tắt không khớp bảng.</p>
+<p>Với nhiều bài, mỗi bài một phiên hoặc một tác nhân con (bài 10), để bài nọ không lẫn sang bài kia.</p>
+<p><strong>Kiểm mẫu:</strong> cứ 5 phiếu, mở lại PDF của 1 phiếu và dò mọi con số. Sai một chỗ thì dò cả 5.</p>
+<h2 id="tang-2-bang-tong-hop">Tầng 2. Bảng tổng hợp</h2>
+<div class="giay"><p class="noi">Từ các file 02-dang-lam/phieu-doc_*.md, tạo 02-dang-lam/bang-tong-hop.csv. Mỗi bài một dòng, các cột: ma_bai, cau_hoi, dia_ban, co_mau, thiet_ke, cach_do_ket_qua, ket_qua_chinh, trang, han_che, do_tin_cay (cao, vừa, thấp) và ly_do.
+Phiếu không có thông tin thì ghi &quot;không nêu&quot;. Không lấy thêm từ ngoài phiếu.</p><button class="chep" type="button">Chép câu này</button></div><p>Mở bảng bằng Excel, lọc và sắp xếp. Bạn sẽ thấy điều mà đọc từng bài không thấy: phần lớn nghiên cứu dùng tự báo cáo, hoặc không bài nào làm ở miền núi.</p>
+<h2 id="tang-3-viet-theo-y-khong-theo-bai">Tầng 3. Viết theo ý, không theo bài</h2>
+<p>Dấu hiệu của tổng quan yếu: &quot;Bài A cho rằng... Bài B cho rằng... Bài C cho rằng...&quot;. Mỗi đoạn nên là <strong>một nhận định</strong>, các bài là bằng chứng cho nó.</p>
+<div class="giay"><p class="noi">Từ bang-tong-hop.csv, đề xuất 4 nhận định có thể làm ý chính của 4 đoạn. Với mỗi nhận định: bài nào ủng hộ, bài nào ngược lại, vì sao có thể khác nhau (địa bàn, cách đo, thiết kế). Nhận định nào chỉ dựa trên một bài thì nói rõ. Chưa viết đoạn văn.</p><button class="chep" type="button">Chép câu này</button></div><p>Chọn nhận định, sửa theo hiểu biết của bạn, rồi mới viết:</p>
+<div class="giay"><p class="noi">Viết đoạn cho nhận định số 2, khoảng 150 chữ. Trích dẫn bằng ma_bai trong ngoặc vuông. Không dùng bài ngoài bảng.</p><button class="chep" type="button">Chép câu này</button></div><h2 id="tim-bai">Tìm bài</h2>
+<p>Claude có thể tìm trên web hoặc qua cơ sở dữ liệu học thuật được kết nối (bài 11). Hai quy tắc:</p>
+<ul>
+<li><strong>Không trích bài chưa mở được.</strong> Mỗi bài phải có DOI hoặc đường dẫn mở ra đúng tên bài, đúng tác giả.</li>
+<li><strong>Ghi nhật ký tìm kiếm:</strong> nơi tìm, từ khoá, ngày, số kết quả, lý do loại. Tổng quan hệ thống bắt buộc có, tổng quan thường cũng nên có.</li>
+</ul>
+<div class="giay"><p class="noi">Kiểm tra danh mục tài liệu tham khảo này. Với từng mục, mở DOI hoặc trang của nhà xuất bản, so tên bài, tác giả, năm, tạp chí. Bảng kết quả: khớp, khớp một phần (nêu chỗ lệch), không tìm thấy. Không tự sửa mục nào thành bài khác.</p><button class="chep" type="button">Chép câu này</button></div><blockquote class="can-than"><p><strong>Cẩn thận:</strong> &quot;Không tìm thấy&quot; không có nghĩa là bài không tồn tại, nhất là bài tiếng Việt hoặc báo cáo nội bộ. Bạn phải tự tìm trước khi bỏ.</p>
+</blockquote>
+<h2 id="thuc-hanh">Thực hành</h2>
+<p>Chạy <code>/doc-bai</code> với bài mẫu. So phiếu với đáp án: Claude có nhận ra 12 và 8 điểm phần trăm không khớp không? Có nhận ra hai lần khảo sát rơi vào hai mùa không?</p>
+<section class="hoi" aria-label="Câu hỏi tự kiểm tra"><h2>Tự kiểm tra</h2><p class="cau">Vì sao cần bảng tổng hợp thay vì viết thẳng từ 20 file PDF?</p><div class="chon"><button type="button" data-d="0">Để bài viết dài hơn</button><button type="button" data-d="1">Để kiểm tra được từng ô và nhìn ra khuôn mẫu giữa các bài</button><button type="button" data-d="0">Vì Claude không đọc được 20 file PDF</button></div><p class="giai" role="status" hidden><b></b> Sai ở bảng thì sửa một ô. Sai trong đoạn văn trôi chảy thì khó mà nhìn ra.</p></section>
+<div class="xong"><button type="button" class="nut" id="da-xong" aria-pressed="false">Đánh dấu đã học xong</button></div>
+<nav class="lien" aria-label="Bài trước và bài sau"><a href="06-skill.html"><small>Bài trước</small>Skill, biến cách làm của bạn thành một lệnh</a><a href="08-cham-bai.html"><small>Bài tiếp theo</small>Chấm đề cương và bài nghiên cứu cho nhất quán</a></nav></article></div></main>
+<footer><p>Phỏng theo <a href="https://github.com/luongnv89/claude-howto" rel="noopener">claude-howto</a> của luongnv89, giấy phép MIT. Tổ chức, nhân vật và số liệu trong bài thực hành đều hư cấu.</p><p>Trang này không phải sản phẩm của Anthropic.</p></footer>
+</body>
+</html>

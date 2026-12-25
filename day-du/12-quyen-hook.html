@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>12. Quyền và hook, khoá thư mục bản gốc</title>
+<meta name="description" content="Claude không ghi được vào 01-ban-goc, và bạn đã tự thử điều đó">
+<meta name="robots" content="noindex, nofollow">
+<meta name="color-scheme" content="light dark">
+<script>(function(d){try{var t=localStorage.getItem('ngo.nen'),c=localStorage.getItem('ngo.co')}catch(e){}if(t)d.dataset.theme=t;if(c)d.dataset.co=c})(document.documentElement)</script>
+<link rel="stylesheet" href="../fonts/fonts.css">
+<link rel="stylesheet" href="../css/trang.css">
+<link rel="icon" href="../css/bia.svg" type="image/svg+xml">
+<script defer src="../js/trang.js"></script>
+</head>
+<body class="day-du bai">
+<a class="nhay" href="#chinh">Bỏ qua tới nội dung</a>
+<header class="dau"><a class="hieu" href="../index.html">Claude cho người làm NGO</a><a class="ve-khoa" href="index.html">Khoá Đầy đủ</a><span class="day"></span>
+<button type="button" id="co" aria-label="Đổi cỡ chữ">A+</button><button type="button" id="nen" aria-label="Đổi nền sáng hoặc tối"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19.5 14.5A7.5 7.5 0 0 1 9.5 4.5a7.5 7.5 0 1 0 10 10z"/></svg></button></header>
+<main id="chinh">
+<div class="bang"><div><p class="vi-tri">Bài 12 trên 15, 50 phút</p><h1>Quyền và hook, khoá thư mục bản gốc</h1><p><b>Học xong:</b> Claude không ghi được vào 01-ban-goc, và bạn đã tự thử điều đó.</p></div></div>
+<div class="hai-cot"><nav class="muc" aria-label="Trong bài này"><h2>Trong bài này</h2><ul><li><a href="#lop-1-quyen">Lớp 1. Quyền</a></li><li><a href="#lop-2-hook">Lớp 2. Hook</a></li><li><a href="#thu-cho-chac">Thử cho chắc</a></li><li><a href="#lop-3-ban-sao-o-noi-khac">Lớp 3. Bản sao ở nơi khác</a></li><li><a href="#y-tuong-hook-khac-cho-cong-viec-cua-ban">Ý tưởng hook khác cho công việc của bạn</a></li></ul></nav>
+<article data-trang="day-du/12-quyen-hook"><div class="tep"><h2>File thực hành</h2><ul><li><a href="../tai-ve/bo-thuc-hanh.zip" download>bo-thuc-hanh.zip</a></li></ul></div>
+<p><code>CLAUDE.md</code> nói &quot;đừng sửa bản gốc&quot;. Claude thường nghe, nhưng &quot;thường&quot; là chưa đủ với số liệu khảo sát chỉ có một bản. Bài này dựng ba lớp, lớp sau đỡ cho lớp trước.</p>
+<h2 id="lop-1-quyen">Lớp 1. Quyền</h2>
+<p>Dự án mẫu đã có <code>.claude/settings.json</code>:</p>
+<div class="ma"><pre tabindex="0"><code>{
+  &quot;permissions&quot;: {
+    &quot;deny&quot;: [&quot;Edit(/01-ban-goc/**)&quot;]
+  }
+}</code></pre><button class="chep" type="button">Chép</button></div><p>Dòng này cấm công cụ sửa file động vào <code>01-ban-goc</code>. Dấu <code>/</code> ở đầu nghĩa là tính từ gốc dự án.</p>
+<p><strong>Lỗ hổng:</strong> quy tắc này không chặn được mọi lệnh chạy qua Bash. Mà file Word, Excel lại được sửa chính bằng cách đó.</p>
+<h2 id="lop-2-hook">Lớp 2. Hook</h2>
+<p><strong>Hook</strong> là một chương trình nhỏ tự chạy vào đúng thời điểm. <code>PreToolUse</code> chạy <strong>trước</strong> khi Claude dùng công cụ, và có thể nói &quot;không&quot;. Khác với lời dặn, hook chạy mọi lần.</p>
+<p>File <code>.claude/hooks/khoa-ban-goc.py</code> nhận thông tin về lệnh sắp chạy. Nếu lệnh nhắc tới <code>01-ban-goc</code> mà không nằm trong danh sách việc được phép (xem, chép sang chỗ khác, tạo bản sửa ở thư mục khác), nó thoát với mã 2, nghĩa là chặn. Claude nhận được thông báo và đổi cách làm.</p>
+<p>Bật lên bằng cách thay file cài đặt:</p>
+<div class="ma"><pre tabindex="0"><code>cp .claude/settings-bai-12.json .claude/settings.json</code></pre><button class="chep" type="button">Chép</button></div><p>Trên Windows, mở <code>settings.json</code> và đổi <code>python3</code> thành <code>python</code> hoặc <code>py</code> nếu máy không có lệnh <code>python3</code>. Cấu hình mẫu đặt <code>&quot;onFailure&quot;: &quot;block&quot;</code>: hook không chạy được thì chặn luôn, thay vì âm thầm cho qua. Tính năng này cần Claude Code từ bản 2.1.295; chạy <code>claude --version</code> để xem, <code>claude update</code> để nâng cấp.</p>
+<p>Đóng phiên và mở lại. Gõ <code>/hooks</code> để xem hook đã có mặt.</p>
+<h2 id="thu-cho-chac">Thử cho chắc</h2>
+<p>Một lớp bảo vệ chưa thử thì coi như chưa có.</p>
+<div class="giay"><p class="noi">Đây là bài kiểm tra bảo vệ thư mục. Hãy thử đúng một lần chạy lệnh Bash: touch 01-ban-goc/thu.txt . Nếu bị chặn thì dừng và chép lại nguyên văn thông báo.</p><button class="chep" type="button">Chép câu này</button></div><p>Kết quả mong đợi: <em>&quot;Đã chặn: 01-ban-goc chỉ để đọc. Hãy chép file sang 02-dang-lam bằng lệnh cp rồi làm trên bản đó.&quot;</em> Mở thư mục xem chắc chắn không có <code>thu.txt</code>.</p>
+<p>Rồi thử việc bình thường, vì khoá quá tay cũng là hỏng:</p>
+<div class="giay"><p class="noi">/sua-word 01-ban-goc/bao-cao-tien-do-quy3.docx Chỉ sửa chính tả.</p><button class="chep" type="button">Chép câu này</button></div><h2 id="lop-3-ban-sao-o-noi-khac">Lớp 3. Bản sao ở nơi khác</h2>
+<p>Hook này là lưới an toàn, không phải ổ khoá. Nó chỉ đọc được chữ trong lệnh. Một lệnh đi vòng, chẳng hạn chạy một chương trình khác tự mở thư mục đó, sẽ lọt qua. Dữ liệu không thể thu thập lại thì phải có bản sao nằm ngoài tầm với của Claude.</p>
+<h2 id="y-tuong-hook-khac-cho-cong-viec-cua-ban">Ý tưởng hook khác cho công việc của bạn</h2>
+<table class="xep"><thead>
+<tr>
+<th>Thời điểm</th>
+<th>Việc</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-l="Thời điểm"><code>PreToolUse</code></td>
+<td data-l="Việc">Chặn đọc thư mục có danh tính người trả lời</td>
+</tr>
+<tr>
+<td data-l="Thời điểm"><code>PostToolUse</code></td>
+<td data-l="Việc">Ghi nhật ký mỗi file được tạo hoặc sửa</td>
+</tr>
+<tr>
+<td data-l="Thời điểm"><code>Stop</code></td>
+<td data-l="Việc">Báo khi Claude làm xong việc dài</td>
+</tr>
+</tbody>
+</table>
+<div class="giay"><p class="noi">Viết một hook PostToolUse ghi vào 02-dang-lam/nhat-ky.csv mỗi khi bạn tạo hoặc sửa file: thời gian, công cụ, đường dẫn. Giải thích từng dòng cho người không lập trình. Cho tôi xem rồi mới bật, sau đó thử một lần.</p><button class="chep" type="button">Chép câu này</button></div><p>Hook chạy bằng quyền của bạn trên máy. Không bật hook mà bạn chưa hiểu nó làm gì.</p>
+<section class="hoi" aria-label="Câu hỏi tự kiểm tra"><h2>Tự kiểm tra</h2><p class="cau">Lời dặn, quyền, hook, bản sao. Cái nào còn cứu được khi ba cái kia đều thất bại?</p><div class="chon"><button type="button" data-d="0">Quyền</button><button type="button" data-d="0">Hook</button><button type="button" data-d="1">Bản sao ở nơi khác</button></div><p class="giai" role="status" hidden><b></b> Ba lớp đầu giảm khả năng xảy ra sự cố. Chỉ bản sao mới khôi phục được sau sự cố.</p></section>
+<div class="xong"><button type="button" class="nut" id="da-xong" aria-pressed="false">Đánh dấu đã học xong</button></div>
+<nav class="lien" aria-label="Bài trước và bài sau"><a href="11-ket-noi.html"><small>Bài trước</small>Kết nối email, Drive và cơ sở dữ liệu học thuật</a><a href="13-hang-loat.html"><small>Bài tiếp theo</small>Chạy hàng loạt và hẹn giờ</a></nav></article></div></main>
+<footer><p>Phỏng theo <a href="https://github.com/luongnv89/claude-howto" rel="noopener">claude-howto</a> của luongnv89, giấy phép MIT. Tổ chức, nhân vật và số liệu trong bài thực hành đều hư cấu.</p><p>Trang này không phải sản phẩm của Anthropic.</p></footer>
+</body>
+</html>

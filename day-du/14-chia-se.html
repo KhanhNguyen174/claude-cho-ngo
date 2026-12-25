@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>14. Đóng gói cho cả nhóm</title>
+<meta name="description" content="Đồng nghiệp dùng được cách làm của bạn mà không phải cài từng thứ">
+<meta name="robots" content="noindex, nofollow">
+<meta name="color-scheme" content="light dark">
+<script>(function(d){try{var t=localStorage.getItem('ngo.nen'),c=localStorage.getItem('ngo.co')}catch(e){}if(t)d.dataset.theme=t;if(c)d.dataset.co=c})(document.documentElement)</script>
+<link rel="stylesheet" href="../fonts/fonts.css">
+<link rel="stylesheet" href="../css/trang.css">
+<link rel="icon" href="../css/bia.svg" type="image/svg+xml">
+<script defer src="../js/trang.js"></script>
+</head>
+<body class="day-du bai">
+<a class="nhay" href="#chinh">Bỏ qua tới nội dung</a>
+<header class="dau"><a class="hieu" href="../index.html">Claude cho người làm NGO</a><a class="ve-khoa" href="index.html">Khoá Đầy đủ</a><span class="day"></span>
+<button type="button" id="co" aria-label="Đổi cỡ chữ">A+</button><button type="button" id="nen" aria-label="Đổi nền sáng hoặc tối"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19.5 14.5A7.5 7.5 0 0 1 9.5 4.5a7.5 7.5 0 1 0 10 10z"/></svg></button></header>
+<main id="chinh">
+<div class="bang"><div><p class="vi-tri">Bài 14 trên 15, 40 phút</p><h1>Đóng gói cho cả nhóm</h1><p><b>Học xong:</b> Đồng nghiệp dùng được cách làm của bạn mà không phải cài từng thứ.</p></div></div>
+<div class="hai-cot"><nav class="muc" aria-label="Trong bài này"><h2>Trong bài này</h2><ul><li><a href="#plugin-la-gi">Plugin là gì</a></li><li><a href="#lam-thu">Làm thử</a></li><li><a href="#truoc-khi-chia-se">Trước khi chia sẻ</a></li><li><a href="#huong-dan-dong-nghiep-khong-code">Hướng dẫn đồng nghiệp không code</a></li></ul></nav>
+<article data-trang="day-du/14-chia-se"><div class="tep"><h2>File thực hành</h2><ul><li><a href="../tai-ve/bo-thuc-hanh.zip" download>bo-thuc-hanh.zip</a></li></ul></div>
+<p>Bạn đã có quy tắc, skill, tác nhân và hook. Đưa cho nhóm thế nào?</p>
+<table class="xep"><thead>
+<tr>
+<th>Cách</th>
+<th>Hợp với</th>
+<th>Hạn chế</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-l="Cách">Gửi câu mẫu bằng Word</td>
+<td data-l="Hợp với">Người chỉ dùng Claude trên web</td>
+<td data-l="Hạn chế">Phải chép dán, khó cập nhật</td>
+</tr>
+<tr>
+<td data-l="Cách">Tải skill lên Claude và bấm Share</td>
+<td data-l="Hợp với">Nhóm dùng tài khoản cơ quan</td>
+<td data-l="Hạn chế">Không kèm hook, tác nhân</td>
+</tr>
+<tr>
+<td data-l="Cách">Chép thư mục dự án mẫu</td>
+<td data-l="Hợp với">Nhóm 2 đến 5 người</td>
+<td data-l="Hạn chế">Mỗi người một bản, dễ lệch nhau</td>
+</tr>
+<tr>
+<td data-l="Cách"><strong>Plugin</strong></td>
+<td data-l="Hợp với">Nhóm dùng Claude Code thường xuyên</td>
+<td data-l="Hạn chế">Cần một người giữ và cập nhật</td>
+</tr>
+</tbody>
+</table>
+<p>Nhiều nhóm chỉ cần hai dòng đầu. Đừng làm plugin vì nó hay.</p>
+<h2 id="plugin-la-gi">Plugin là gì</h2>
+<p>Một thư mục gói skill và tác nhân lại (có thể thêm cả hook), kèm một file giới thiệu:</p>
+<pre class="cay" tabindex="0">goi-viec-ngo
+├── .claude-plugin
+│   └── plugin.json      tên, mô tả, phiên bản
+├── skills/              chép từ .claude/skills
+└── agents/              chép từ .claude/agents</pre><div class="ma"><pre tabindex="0"><code>{
+  &quot;name&quot;: &quot;goi-viec-ngo&quot;,
+  &quot;description&quot;: &quot;Sửa Word, đọc bài, chấm bài và viết báo cáo cho nhóm nghiên cứu&quot;,
+  &quot;version&quot;: &quot;1.0.0&quot;
+}</code></pre><button class="chep" type="button">Chép</button></div><h2 id="lam-thu">Làm thử</h2>
+<div class="giay"><p class="noi">Tạo plugin goi-viec-ngo ở thư mục cùng cấp với du-an-mau. Chép skills (trừ skill hoc) và agents từ .claude của dự án này. Tạo .claude-plugin/plugin.json với tên, mô tả, phiên bản 1.0.0. Trong hai file ở agents, đường dẫn tới word.py đang trỏ vào .claude/skills: đổi thành ${CLAUDE_PLUGIN_ROOT}/skills. Viết README.md ngắn. Chạy &quot;claude plugin validate&quot; với thư mục đó để kiểm tra.</p><button class="chep" type="button">Chép câu này</button></div><p>Thử trong một phiên riêng, không cần cài:</p>
+<div class="ma"><pre tabindex="0"><code>claude --plugin-dir ../goi-viec-ngo</code></pre><button class="chep" type="button">Chép</button></div><p>Skill trong plugin có tên kèm tiền tố, ví dụ <code>/goi-viec-ngo:sua-word</code>, nên không đụng với skill khác.</p>
+<p><strong>Plugin này không mang theo quyền và hook của bài 12.</strong> Hook mẫu gắn với cấu trúc thư mục của từng dự án, nên hãy bật và thử riêng ở mỗi dự án.</p>
+<p>Khi ổn, đưa thư mục lên một kho Git riêng của nhóm và cài qua <strong>marketplace</strong> của kho đó. Bài gốc về plugin có hướng dẫn chi tiết.</p>
+<h2 id="truoc-khi-chia-se">Trước khi chia sẻ</h2>
+<div class="giay"><p class="noi">Rà soát thư mục plugin này trước khi tôi gửi cho đồng nghiệp:
+- Có tên người, email, đường dẫn trên máy tôi, mã truy cập, số liệu dự án không?
+- Skill nào sẽ hỏng trên Windows hoặc máy không có Python?
+- Viết README 1 trang bằng tiếng Việt cho người không lập trình: dùng để làm gì, gõ gì, không được dùng vào việc gì.</p><button class="chep" type="button">Chép câu này</button></div><h2 id="huong-dan-dong-nghiep-khong-code">Hướng dẫn đồng nghiệp không code</h2>
+<ol>
+<li>Cho họ học <a href="../co-ban/index.html">khoá Cơ bản</a>, đừng bắt đầu bằng plugin.</li>
+<li>Ngồi cạnh khi họ làm việc thật đầu tiên. Họ dừng ở đâu thì câu mẫu còn thiếu ở đó.</li>
+<li>Mỗi skill có một người chịu trách nhiệm. Góp ý gửi về người đó, sửa một nơi.</li>
+<li>Thống nhất bằng văn bản: dữ liệu nào không được đưa vào, ai duyệt sản phẩm cuối, khi nào phải khai báo dùng AI.</li>
+</ol>
+<section class="hoi" aria-label="Câu hỏi tự kiểm tra"><h2>Tự kiểm tra</h2><p class="cau">Nhóm 4 người, 3 người chỉ dùng Claude trên web. Nên chia sẻ thế nào?</p><div class="chon"><button type="button" data-d="0">Làm plugin cho chuyên nghiệp</button><button type="button" data-d="1">Tải skill lên Claude rồi Share, kèm một trang câu mẫu</button><button type="button" data-d="0">Yêu cầu cả ba học terminal</button></div><p class="giai" role="status" hidden><b></b> Chọn cách ít người phải thay đổi thói quen nhất.</p></section>
+<div class="xong"><button type="button" class="nut" id="da-xong" aria-pressed="false">Đánh dấu đã học xong</button></div>
+<nav class="lien" aria-label="Bài trước và bài sau"><a href="13-hang-loat.html"><small>Bài trước</small>Chạy hàng loạt và hẹn giờ</a><a href="15-tot-nghiep.html"><small>Bài tiếp theo</small>Bài tốt nghiệp, một dự án trọn vẹn</a></nav></article></div></main>
+<footer><p>Phỏng theo <a href="https://github.com/luongnv89/claude-howto" rel="noopener">claude-howto</a> của luongnv89, giấy phép MIT. Tổ chức, nhân vật và số liệu trong bài thực hành đều hư cấu.</p><p>Trang này không phải sản phẩm của Anthropic.</p></footer>
+</body>
+</html>

@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>2. Sắp xếp thư mục để không lạc file</title>
+<meta name="description" content="Có một thư mục công việc gọn, bản gốc được giữ an toàn">
+<meta name="robots" content="noindex, nofollow">
+<meta name="color-scheme" content="light dark">
+<script>(function(d){try{var t=localStorage.getItem('ngo.nen'),c=localStorage.getItem('ngo.co')}catch(e){}if(t)d.dataset.theme=t;if(c)d.dataset.co=c})(document.documentElement)</script>
+<link rel="stylesheet" href="../fonts/fonts.css">
+<link rel="stylesheet" href="../css/trang.css">
+<link rel="icon" href="../css/bia.svg" type="image/svg+xml">
+<script defer src="../js/trang.js"></script>
+</head>
+<body class="co-ban bai">
+<a class="nhay" href="#chinh">Bỏ qua tới nội dung</a>
+<header class="dau"><a class="hieu" href="../index.html">Claude cho người làm NGO</a><a class="ve-khoa" href="index.html">Khoá Cơ bản</a><span class="day"></span>
+<button type="button" id="co" aria-label="Đổi cỡ chữ">A+</button><button type="button" id="nen" aria-label="Đổi nền sáng hoặc tối"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19.5 14.5A7.5 7.5 0 0 1 9.5 4.5a7.5 7.5 0 1 0 10 10z"/></svg></button></header>
+<main id="chinh">
+<div class="bang"><div><p class="vi-tri">Bài 2 trên 8, 20 phút</p><h1>Sắp xếp thư mục để không lạc file</h1><p><b>Học xong:</b> Có một thư mục công việc gọn, bản gốc được giữ an toàn.</p></div></div>
+<div class="hai-cot"><nav class="muc" aria-label="Trong bài này"><h2>Trong bài này</h2><ul><li><a href="#bon-ngan-la-du">Bốn ngăn là đủ</a></li><li><a href="#dat-ten-file">Đặt tên file</a></li><li><a href="#lam-theo">Làm theo</a></li><li><a href="#cho-claude-vao-thang-thu-muc">Cho Claude vào thẳng thư mục</a></li><li><a href="#neu-khong-duoc">Nếu không được</a></li></ul></nav>
+<article data-trang="co-ban/02-thu-muc">
+<p>&quot;Báo cáo cuối.docx&quot;, &quot;Báo cáo cuối sửa.docx&quot;, &quot;Báo cáo cuối cùng thật.docx&quot;. Nếu chính mình còn không biết bản nào mới nhất, Claude cũng không thể biết.</p>
+<h2 id="bon-ngan-la-du">Bốn ngăn là đủ</h2>
+<p>Mỗi dự án có một thư mục, bên trong có bốn ngăn:</p>
+<pre class="cay" tabindex="0">Du-an-Nuoc-Lanh
+├── 01-ban-goc        file nhận về, không bao giờ sửa
+├── 02-dang-lam       bản nháp, bản Claude vừa sửa
+├── 03-ban-giao       bản đã duyệt, đã gửi đi
+└── 04-tham-khao      mẫu báo cáo, quy định, thang chấm</pre><p><strong>Quy tắc duy nhất phải nhớ: không ai sửa file trong <code>01-ban-goc</code>.</strong> Cần sửa thì chép sang <code>02-dang-lam</code>. Khi có trục trặc, bản gốc vẫn còn đó.</p>
+<h2 id="dat-ten-file">Đặt tên file</h2>
+<p>Theo thứ tự: nội dung, số phiên bản, ghi chú. Không dấu, dùng gạch ngang.</p>
+<table class="xep"><thead>
+<tr>
+<th>Khó tìm</th>
+<th>Dễ tìm</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-l="Khó tìm">Báo cáo mới nhất.docx</td>
+<td data-l="Dễ tìm">bao-cao-quy3_v2_chi-Lan-gop-y.docx</td>
+</tr>
+<tr>
+<td data-l="Khó tìm">đề cương sửa(1).docx</td>
+<td data-l="Dễ tìm">de-cuong-nuoc-sach_v3.docx</td>
+</tr>
+<tr>
+<td data-l="Khó tìm">Copy of số liệu.xlsx</td>
+<td data-l="Dễ tìm">so-lieu-tap-huan_2026-09-30.xlsx</td>
+</tr>
+</tbody>
+</table>
+<p>Sửa tiếp thì tăng lên v3, v4. Không dùng chữ &quot;cuối cùng&quot;.</p>
+<h2 id="lam-theo">Làm theo</h2>
+<ol>
+<li>Tạo thư mục dự án và bốn ngăn như trên bằng chuột: bấm phải, chọn New rồi Folder.</li>
+<li>Chọn một dự án <strong>đã kết thúc và không có thông tin nhạy cảm</strong>. Gõ hoặc chép danh sách tên file của nó, rồi dán vào Claude cùng câu dưới đây.</li>
+</ol>
+<div class="giay"><p class="noi">Đây là danh sách file của một dự án. Hãy xếp chúng vào 4 ngăn: 01-ban-goc, 02-dang-lam, 03-ban-giao, 04-tham-khao. Đề xuất tên mới theo mẫu noi-dung_v1_ghi-chu, không dấu. Trả lời bằng bảng: tên cũ, ngăn, tên mới. File nào không chắc thì hỏi tôi, đừng đoán.
+
+[dán danh sách tên file vào đây]</p><button class="chep" type="button">Chép câu này</button></div><ol start="3">
+<li>Xem bảng, rồi tự chuyển file.</li>
+</ol>
+<h2 id="cho-claude-vao-thang-thu-muc">Cho Claude vào thẳng thư mục</h2>
+<p><strong>Phần này không bắt buộc.</strong> Nếu không có người chỉ chỗ bấm, hãy bỏ qua và tiếp tục kéo thả từng file như bài 1.</p>
+<p>Trên ứng dụng máy tính, anh chị có thể cho Claude quyền làm việc trong một thư mục, không cần thả từng file. Khi đó Claude có thể đọc, tạo và sửa file trong thư mục ấy. Trước khi dùng, hãy làm đủ ba điều:</p>
+<ol>
+<li>Chỉ chọn <strong>thư mục của một dự án</strong>. Không chọn cả ổ đĩa, thư mục Documents hay Desktop.</li>
+<li>Chép sẵn một bản của cả thư mục ra ổ khác.</li>
+<li>Chọn chế độ <strong>Manual</strong>: Claude sẽ hỏi trước khi làm, anh chị bấm Allow (cho phép) hoặc Deny (từ chối).</li>
+</ol>
+<div class="giay"><p class="noi">Xem thư mục này và đề xuất cách sắp xếp. Chưa chuyển, chưa đổi tên, chưa xoá file nào. Đưa bảng cho tôi duyệt trước.</p><button class="chep" type="button">Chép câu này</button></div><blockquote class="can-than"><p><strong>Cẩn thận:</strong> Khi Claude xin phép xoá file, hãy bấm Deny. Tự xoá bằng tay, sau khi đã xem lại.</p>
+</blockquote>
+<h2 id="neu-khong-duoc">Nếu không được</h2>
+<ul>
+<li><strong>Không thấy chỗ chọn thư mục:</strong> ứng dụng thay đổi theo từng gói và từng đợt cập nhật. Cứ kéo thả từng file như bài 1; mọi bài trong khoá này đều làm được theo cách đó.</li>
+<li><strong>Claude báo không thấy file:</strong> hỏi &quot;Bạn đang thấy những file nào?&quot; để biết có chọn đúng thư mục không.</li>
+</ul>
+<section class="hoi" aria-label="Câu hỏi tự kiểm tra"><h2>Tự kiểm tra</h2><p class="cau">Sếp gửi một báo cáo cần sửa. Việc đầu tiên là gì?</p><div class="chon"><button type="button" data-d="0">Mở ra sửa luôn cho nhanh</button><button type="button" data-d="1">Lưu vào 01-ban-goc, chép một bản sang 02-dang-lam rồi sửa bản chép</button><button type="button" data-d="0">Đổi tên thành &quot;báo cáo cuối cùng&quot;</button></div><p class="giai" role="status" hidden><b></b> Bản gốc là đường lui. Còn bản gốc thì sửa hỏng bao nhiêu lần cũng làm lại được.</p></section>
+<div class="xong"><button type="button" class="nut" id="da-xong" aria-pressed="false">Đánh dấu đã học xong</button></div>
+<nav class="lien" aria-label="Bài trước và bài sau"><a href="01-lam-quen.html"><small>Bài trước</small>Giao việc đầu tiên cho Claude</a><a href="03-giao-viec.html"><small>Bài tiếp theo</small>Giao việc bằng bốn ý</a></nav></article></div></main>
+<footer><p>Phỏng theo <a href="https://github.com/luongnv89/claude-howto" rel="noopener">claude-howto</a> của luongnv89, giấy phép MIT. Tổ chức, nhân vật và số liệu trong bài thực hành đều hư cấu.</p><p>Trang này không phải sản phẩm của Anthropic.</p></footer>
+</body>
+</html>

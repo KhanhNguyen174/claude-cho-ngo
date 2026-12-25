@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>2. Dựng thư mục dự án mà Claude hiểu được</title>
+<meta name="description" content="Có khung thư mục dùng lại cho mọi dự án nghiên cứu và báo cáo">
+<meta name="robots" content="noindex, nofollow">
+<meta name="color-scheme" content="light dark">
+<script>(function(d){try{var t=localStorage.getItem('ngo.nen'),c=localStorage.getItem('ngo.co')}catch(e){}if(t)d.dataset.theme=t;if(c)d.dataset.co=c})(document.documentElement)</script>
+<link rel="stylesheet" href="../fonts/fonts.css">
+<link rel="stylesheet" href="../css/trang.css">
+<link rel="icon" href="../css/bia.svg" type="image/svg+xml">
+<script defer src="../js/trang.js"></script>
+</head>
+<body class="day-du bai">
+<a class="nhay" href="#chinh">Bỏ qua tới nội dung</a>
+<header class="dau"><a class="hieu" href="../index.html">Claude cho người làm NGO</a><a class="ve-khoa" href="index.html">Khoá Đầy đủ</a><span class="day"></span>
+<button type="button" id="co" aria-label="Đổi cỡ chữ">A+</button><button type="button" id="nen" aria-label="Đổi nền sáng hoặc tối"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19.5 14.5A7.5 7.5 0 0 1 9.5 4.5a7.5 7.5 0 1 0 10 10z"/></svg></button></header>
+<main id="chinh">
+<div class="bang"><div><p class="vi-tri">Bài 2 trên 15, 30 phút</p><h1>Dựng thư mục dự án mà Claude hiểu được</h1><p><b>Học xong:</b> Có khung thư mục dùng lại cho mọi dự án nghiên cứu và báo cáo.</p></div></div>
+<div class="hai-cot"><nav class="muc" aria-label="Trong bài này"><h2>Trong bài này</h2><ul><li><a href="#khung-chung">Khung chung</a></li><li><a href="#ba-bien-the-theo-viec">Ba biến thể theo việc</a></li><li><a href="#du-lieu-nhay-cam-nam-ngoai">Dữ liệu nhạy cảm nằm ngoài</a></li><li><a href="#thuc-hanh">Thực hành</a></li></ul></nav>
+<article data-trang="day-du/02-thu-muc-du-an"><div class="tep"><h2>File thực hành</h2><ul><li><a href="../tai-ve/bo-thuc-hanh.zip" download>bo-thuc-hanh.zip</a></li></ul></div>
+<p>Claude Code tìm file bằng tên và vị trí. Thư mục gọn giúp nó đọc đúng file, đọc ít hơn và không nhầm bản nháp với bản gốc.</p>
+<h2 id="khung-chung">Khung chung</h2>
+<pre class="cay" tabindex="0">ten-du-an
+├── CLAUDE.md            quy tắc của dự án (bài 3)
+├── .claude/             skill, tác nhân, quyền (bài 6, 10, 12)
+├── 01-ban-goc/          chỉ đọc
+├── 02-dang-lam/         nháp, bảng trung gian, phiếu đọc
+├── 03-ban-giao/         bản đã duyệt
+└── 04-tham-khao/        thang chấm, văn phong, mẫu</pre><h2 id="ba-bien-the-theo-viec">Ba biến thể theo việc</h2>
+<p><strong>Báo cáo dự án</strong></p>
+<pre class="cay" tabindex="0">01-ban-goc
+├── so-lieu/       Excel, xuất từ phần mềm khảo sát
+├── thuc-dia/      biên bản đã ẩn danh
+└── yeu-cau/       hợp đồng, mẫu báo cáo của nhà tài trợ</pre><p><strong>Tổng quan tài liệu</strong></p>
+<pre class="cay" tabindex="0">01-ban-goc/pdf             2021_ho-tac-gia_tu-khoa.pdf
+02-dang-lam
+├── phieu-doc_*.md         mỗi bài một phiếu
+├── bang-tong-hop.csv      mỗi bài một dòng
+└── nhat-ky-tim-kiem.md    tìm ở đâu, từ khoá, ngày, loại bài nào vì sao</pre><p><strong>Chấm bài</strong></p>
+<pre class="cay" tabindex="0">01-ban-goc/bai-nop         BN01.docx, BN02.docx
+02-dang-lam/nhan-xet       BN01.md, BN02.md
+04-tham-khao               thang-cham.docx, bai-mau-da-cham/</pre><p>Bảng nối mã <code>BN01</code> với tên người viết để <strong>ngoài</strong> thư mục dự án.</p>
+<h2 id="du-lieu-nhay-cam-nam-ngoai">Dữ liệu nhạy cảm nằm ngoài</h2>
+<p>Claude có thể đọc mọi thứ trong thư mục đang mở. Để danh sách người hưởng lợi ở nơi khác giúp tránh đọc nhầm, nhưng chưa phải là khoá: Claude Code chạy bằng quyền của bạn và có thể xin đọc file ngoài dự án. Gặp yêu cầu đó thì từ chối. Dữ liệu thật nhạy cảm nên nằm trên máy hoặc ổ đã mã hoá mà bạn không cắm vào khi dùng Claude. Tạo một thư mục riêng, chẳng hạn <code>Du-lieu-co-danh-tinh</code>, và không bao giờ mở Claude Code tại đó.</p>
+<h2 id="thuc-hanh">Thực hành</h2>
+<p>Chọn một dự án cũ của bạn, <strong>chép ra bản sao</strong>, mở Claude Code trong bản sao rồi chuyển sang chế độ Plan:</p>
+<div class="giay"><p class="noi">Đây là bản sao của một dự án cũ. Hãy đề xuất cách xếp lại theo khung 01-ban-goc, 02-dang-lam, 03-ban-giao, 04-tham-khao.
+- Lập bảng: đường dẫn cũ, đường dẫn mới, lý do.
+- Tên file không dấu, có số phiên bản hoặc ngày.
+- Đánh dấu file trùng nội dung và file có thể chứa thông tin cá nhân. Chỉ dựa vào tên file, đừng mở nội dung.
+Chưa chuyển file nào.</p><button class="chep" type="button">Chép câu này</button></div><p>Duyệt bảng xong:</p>
+<div class="giay"><p class="noi">Làm theo bảng. Không xoá file nào; file trùng thì đưa vào thư mục _cho-xem-lai. Ghi nhat-ky-chuyen.csv gồm đường dẫn cũ và mới để có thể chuyển ngược lại. Cuối cùng đếm số file trước và sau.</p><button class="chep" type="button">Chép câu này</button></div><p>Số file trước và sau phải khớp. Đây là phép kiểm tra đơn giản và rất đáng làm.</p>
+<section class="hoi" aria-label="Câu hỏi tự kiểm tra"><h2>Tự kiểm tra</h2><p class="cau">Bảng nối mã người trả lời với tên thật nên để ở đâu?</p><div class="chon"><button type="button" data-d="0">01-ban-goc, vì đó là bản gốc</button><button type="button" data-d="0">04-tham-khao</button><button type="button" data-d="1">Ngoài thư mục dự án, nơi không mở Claude Code</button></div><p class="giai" role="status" hidden><b></b> Để ngoài dự án giúp tránh đọc nhầm. Quy tắc trong CLAUDE.md chỉ là lời dặn.</p></section>
+<div class="xong"><button type="button" class="nut" id="da-xong" aria-pressed="false">Đánh dấu đã học xong</button></div>
+<nav class="lien" aria-label="Bài trước và bài sau"><a href="01-cach-lam-viec.html"><small>Bài trước</small>Claude Code làm việc thế nào</a><a href="03-claude-md.html"><small>Bài tiếp theo</small>CLAUDE.md, bản dặn dò chỉ viết một lần</a></nav></article></div></main>
+<footer><p>Phỏng theo <a href="https://github.com/luongnv89/claude-howto" rel="noopener">claude-howto</a> của luongnv89, giấy phép MIT. Tổ chức, nhân vật và số liệu trong bài thực hành đều hư cấu.</p><p>Trang này không phải sản phẩm của Anthropic.</p></footer>
+</body>
+</html>

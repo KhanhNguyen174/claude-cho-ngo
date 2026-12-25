@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>6. Skill, biến cách làm của bạn thành một lệnh</title>
+<meta name="description" content="Tự viết được một skill cho việc mình lặp lại hằng tuần">
+<meta name="robots" content="noindex, nofollow">
+<meta name="color-scheme" content="light dark">
+<script>(function(d){try{var t=localStorage.getItem('ngo.nen'),c=localStorage.getItem('ngo.co')}catch(e){}if(t)d.dataset.theme=t;if(c)d.dataset.co=c})(document.documentElement)</script>
+<link rel="stylesheet" href="../fonts/fonts.css">
+<link rel="stylesheet" href="../css/trang.css">
+<link rel="icon" href="../css/bia.svg" type="image/svg+xml">
+<script defer src="../js/trang.js"></script>
+</head>
+<body class="day-du bai">
+<a class="nhay" href="#chinh">Bỏ qua tới nội dung</a>
+<header class="dau"><a class="hieu" href="../index.html">Claude cho người làm NGO</a><a class="ve-khoa" href="index.html">Khoá Đầy đủ</a><span class="day"></span>
+<button type="button" id="co" aria-label="Đổi cỡ chữ">A+</button><button type="button" id="nen" aria-label="Đổi nền sáng hoặc tối"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19.5 14.5A7.5 7.5 0 0 1 9.5 4.5a7.5 7.5 0 1 0 10 10z"/></svg></button></header>
+<main id="chinh">
+<div class="bang"><div><p class="vi-tri">Bài 6 trên 15, 50 phút</p><h1>Skill, biến cách làm của bạn thành một lệnh</h1><p><b>Học xong:</b> Tự viết được một skill cho việc mình lặp lại hằng tuần.</p></div></div>
+<div class="hai-cot"><nav class="muc" aria-label="Trong bài này"><h2>Trong bài này</h2><ul><li><a href="#khi-nao-dung-gi">Khi nào dùng gì</a></li><li><a href="#ben-trong-mot-skill">Bên trong một skill</a></li><li><a href="#de-o-dau">Để ở đâu</a></li><li><a href="#viet-skill-dau-tien">Viết skill đầu tiên</a></li><li><a href="#cai-skill-cua-nguoi-khac">Cài skill của người khác</a></li><li><a href="#dung-skill-tren-claude-web-va-ung-dung">Dùng skill trên Claude web và ứng dụng</a></li></ul></nav>
+<article data-trang="day-du/06-skill"><div class="tep"><h2>File thực hành</h2><ul><li><a href="../tai-ve/bo-thuc-hanh.zip" download>bo-thuc-hanh.zip</a></li></ul></div>
+<p><strong>Skill</strong> là một tờ hướng dẫn công việc để trong thư mục. Gõ <code>/ten-skill</code> thì Claude làm theo. Claude cũng có thể tự lấy ra dùng khi thấy hợp. Trước đây có thêm loại &quot;lệnh tuỳ chỉnh&quot; trong <code>.claude/commands</code>; nay hai thứ đã gộp làm một và nên viết dưới dạng skill.</p>
+<h2 id="khi-nao-dung-gi">Khi nào dùng gì</h2>
+<table class="xep"><thead>
+<tr>
+<th>Bạn muốn</th>
+<th>Dùng</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-l="Bạn muốn">Một quy tắc luôn đúng trong dự án</td>
+<td data-l="Dùng"><code>CLAUDE.md</code></td>
+</tr>
+<tr>
+<td data-l="Bạn muốn">Một quy trình nhiều bước, chỉ dùng khi cần</td>
+<td data-l="Dùng">Skill</td>
+</tr>
+<tr>
+<td data-l="Bạn muốn">Một việc làm đúng một lần</td>
+<td data-l="Dùng">Gõ thẳng</td>
+</tr>
+</tbody>
+</table>
+<p>Dấu hiệu nên viết skill: bạn đã dán cùng một câu dài lần thứ ba.</p>
+<h2 id="ben-trong-mot-skill">Bên trong một skill</h2>
+<pre class="cay" tabindex="0">.claude/skills
+└── cham-bai
+    ├── SKILL.md       hướng dẫn, bắt buộc
+    ├── mau.md         mẫu để điền, tuỳ chọn
+    └── scripts/       chương trình hỗ trợ, tuỳ chọn</pre><p>Mở <code>du-an-mau/.claude/skills/cham-bai/SKILL.md</code>. Phần đầu nằm giữa hai dòng <code>---</code>:</p>
+<div class="ma"><pre tabindex="0"><code>---
+name: cham-bai
+description: Nhận xét đề cương hoặc bài nghiên cứu theo thang chấm. Dùng khi người dùng muốn chấm, góp ý, phản biện.
+argument-hint: &quot;[bài cần chấm] [thang chấm]&quot;
+disable-model-invocation: true
+---</code></pre><button class="chep" type="button">Chép</button></div><ul>
+<li><code>description</code>: Claude đọc dòng này để biết khi nào dùng. Hãy viết đúng những từ bạn hay nói.</li>
+<li><code>disable-model-invocation: true</code>: chỉ chạy khi bạn gọi. Dùng cho việc nhạy cảm như chấm bài, ẩn danh.</li>
+<li><code>$ARGUMENTS</code> trong phần thân là chỗ nhận chữ bạn gõ sau tên lệnh.</li>
+</ul>
+<p>Phần thân viết như dặn người mới: các bước, nơi lưu kết quả, điều không được làm.</p>
+<h2 id="de-o-dau">Để ở đâu</h2>
+<table class="xep"><thead>
+<tr>
+<th>Nơi</th>
+<th>Ai dùng được</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-l="Nơi"><code>.claude/skills/</code> trong dự án</td>
+<td data-l="Ai dùng được">Mọi người mở dự án này</td>
+</tr>
+<tr>
+<td data-l="Nơi"><code>~/.claude/skills/</code></td>
+<td data-l="Ai dùng được">Chỉ bạn, ở mọi dự án</td>
+</tr>
+</tbody>
+</table>
+<p>Trùng tên thì bản cá nhân thắng bản trong dự án. Đặt tên riêng để tránh nhầm.</p>
+<h2 id="viet-skill-dau-tien">Viết skill đầu tiên</h2>
+<p>Cách tốt nhất là <strong>làm tay một lần cho đúng</strong>, rồi mới đóng gói:</p>
+<ol>
+<li>Làm việc đó với Claude đến khi ưng ý, chẳng hạn biên bản họp.</li>
+<li>Ngay trong phiên đó, gõ:</li>
+</ol>
+<div class="giay"><p class="noi">Việc vừa rồi tôi làm mỗi tuần. Đóng gói cách làm này thành skill trong .claude/skills/bien-ban-hop/SKILL.md:
+- Đầu vào: ghi chép họp thô.
+- Đầu ra: biên bản 1 trang, gồm quyết định, việc cần làm, người phụ trách, hạn.
+- Những điều tôi đã phải nhắc bạn trong phiên này thì ghi thành quy tắc.
+- Không có tên người phụ trách hoặc hạn thì ghi &quot;chưa rõ&quot;, không đoán.
+Dưới 50 dòng. Cho tôi xem trước.</p><button class="chep" type="button">Chép câu này</button></div><ol start="3">
+<li>Mở <strong>phiên mới</strong> và thử với một ghi chép khác. Phiên cũ còn nhớ mọi thứ nên không phải là phép thử công bằng.</li>
+<li>Kết quả lệch chỗ nào thì sửa SKILL.md chỗ đó.</li>
+</ol>
+<h2 id="cai-skill-cua-nguoi-khac">Cài skill của người khác</h2>
+<p>Skill có thể kèm chương trình chạy trên máy bạn. Trước khi cài, nhờ Claude giải thích, và tự xem thư mục <code>scripts/</code>:</p>
+<div class="giay"><p class="noi">Đọc skill trong thư mục này và cho tôi biết: nó làm gì, chạy lệnh nào, có gửi dữ liệu ra ngoài hay xoá file không? Chưa chạy gì.</p><button class="chep" type="button">Chép câu này</button></div><h2 id="dung-skill-tren-claude-web-va-ung-dung">Dùng skill trên Claude web và ứng dụng</h2>
+<p>Nén cả thư mục skill thành <code>.zip</code>, rồi tải lên trong phần <strong>Customize → Skills</strong>. Bản tải lên chỉ nhận một số trường ở phần đầu: hãy bỏ <code>argument-hint</code> và <code>disable-model-invocation</code>. Đây là cách đưa skill cho đồng nghiệp không dùng terminal.</p>
+<section class="hoi" aria-label="Câu hỏi tự kiểm tra"><h2>Tự kiểm tra</h2><p class="cau">Skill của bạn không bao giờ được Claude tự dùng. Xem gì trước?</p><div class="chon"><button type="button" data-d="0">Độ dài của phần thân</button><button type="button" data-d="1">Dòng description có chứa những từ bạn hay dùng khi giao việc không</button><button type="button" data-d="0">Tên thư mục có dấu tiếng Việt không</button></div><p class="giai" role="status" hidden><b></b> Lúc chưa dùng, Claude chỉ thấy tên và mô tả. Cũng kiểm tra xem có disable-model-invocation không.</p></section>
+<div class="xong"><button type="button" class="nut" id="da-xong" aria-pressed="false">Đánh dấu đã học xong</button></div>
+<nav class="lien" aria-label="Bài trước và bài sau"><a href="05-ke-hoach-quay-lai.html"><small>Bài trước</small>Lập kế hoạch, quay lại và giữ phiên bản</a><a href="07-tong-quan-tai-lieu.html"><small>Bài tiếp theo</small>Đọc nhiều bài và viết tổng quan</a></nav></article></div></main>
+<footer><p>Phỏng theo <a href="https://github.com/luongnv89/claude-howto" rel="noopener">claude-howto</a> của luongnv89, giấy phép MIT. Tổ chức, nhân vật và số liệu trong bài thực hành đều hư cấu.</p><p>Trang này không phải sản phẩm của Anthropic.</p></footer>
+</body>
+</html>

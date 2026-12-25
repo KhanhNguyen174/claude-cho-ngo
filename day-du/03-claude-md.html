@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>3. CLAUDE.md, bản dặn dò chỉ viết một lần</title>
+<meta name="description" content="Có CLAUDE.md cho dự án của mình và biết cách thử nó">
+<meta name="robots" content="noindex, nofollow">
+<meta name="color-scheme" content="light dark">
+<script>(function(d){try{var t=localStorage.getItem('ngo.nen'),c=localStorage.getItem('ngo.co')}catch(e){}if(t)d.dataset.theme=t;if(c)d.dataset.co=c})(document.documentElement)</script>
+<link rel="stylesheet" href="../fonts/fonts.css">
+<link rel="stylesheet" href="../css/trang.css">
+<link rel="icon" href="../css/bia.svg" type="image/svg+xml">
+<script defer src="../js/trang.js"></script>
+</head>
+<body class="day-du bai">
+<a class="nhay" href="#chinh">Bỏ qua tới nội dung</a>
+<header class="dau"><a class="hieu" href="../index.html">Claude cho người làm NGO</a><a class="ve-khoa" href="index.html">Khoá Đầy đủ</a><span class="day"></span>
+<button type="button" id="co" aria-label="Đổi cỡ chữ">A+</button><button type="button" id="nen" aria-label="Đổi nền sáng hoặc tối"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19.5 14.5A7.5 7.5 0 0 1 9.5 4.5a7.5 7.5 0 1 0 10 10z"/></svg></button></header>
+<main id="chinh">
+<div class="bang"><div><p class="vi-tri">Bài 3 trên 15, 40 phút</p><h1>CLAUDE.md, bản dặn dò chỉ viết một lần</h1><p><b>Học xong:</b> Có CLAUDE.md cho dự án của mình và biết cách thử nó.</p></div></div>
+<div class="hai-cot"><nav class="muc" aria-label="Trong bài này"><h2>Trong bài này</h2><ul><li><a href="#dat-o-dau">Đặt ở đâu</a></li><li><a href="#doc-ban-mau">Đọc bản mẫu</a></li><li><a href="#viet-ban-cua-minh">Viết bản của mình</a></li><li><a href="#thu-xem-co-tac-dung-khong">Thử xem có tác dụng không</a></li><li><a href="#gioi-han">Giới hạn</a></li></ul></nav>
+<article data-trang="day-du/03-claude-md"><div class="tep"><h2>File thực hành</h2><ul><li><a href="../tai-ve/bo-thuc-hanh.zip" download>bo-thuc-hanh.zip</a></li></ul></div>
+<p>Phiên mới thì Claude quên chuyện phiên cũ. Nếu lần nào bạn cũng phải nhắc &quot;viết tiếng Việt, đừng sửa bản gốc, số phải có nguồn&quot;, hãy ghi vào <code>CLAUDE.md</code>. File này được đọc tự động mỗi khi mở dự án.</p>
+<h2 id="dat-o-dau">Đặt ở đâu</h2>
+<table class="xep"><thead>
+<tr>
+<th>File</th>
+<th>Dùng cho</th>
+<th>Nên ghi</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-l="File"><code>~/.claude/CLAUDE.md</code></td>
+<td data-l="Dùng cho">Mọi dự án của bạn</td>
+<td data-l="Nên ghi">Bạn là ai, thích trả lời thế nào</td>
+</tr>
+<tr>
+<td data-l="File"><code>CLAUDE.md</code> trong dự án</td>
+<td data-l="Dùng cho">Cả nhóm</td>
+<td data-l="Nên ghi">Thư mục, văn phong, quy tắc số liệu</td>
+</tr>
+<tr>
+<td data-l="File"><code>CLAUDE.local.md</code></td>
+<td data-l="Dùng cho">Riêng bạn trong dự án này</td>
+<td data-l="Nên ghi">Phần bạn phụ trách</td>
+</tr>
+</tbody>
+</table>
+<p>Các file được <strong>cộng dồn</strong>, không thay thế nhau. Nếu hai file nói ngược nhau, Claude có thể theo bất kỳ bên nào, nên hãy tránh mâu thuẫn.</p>
+<h2 id="doc-ban-mau">Đọc bản mẫu</h2>
+<p>Mở <code>du-an-mau/CLAUDE.md</code>. Để ý ba điều:</p>
+<ol>
+<li><strong>Ngắn.</strong> Tài liệu chính thức khuyên dưới 200 dòng. File dài thì các dòng quan trọng bị chìm.</li>
+<li><strong>Kiểm tra được.</strong> &quot;Mỗi con số phải chỉ được về file và ô nguồn&quot; kiểm tra được. &quot;Viết cẩn thận&quot; thì không.</li>
+<li><strong>Gọi file khác bằng <code>@</code>.</strong> Dòng <code>@04-tham-khao/huong-dan-van-phong.md</code> đưa cả hướng dẫn văn phong vào mà không phải chép lại.</li>
+</ol>
+<h2 id="viet-ban-cua-minh">Viết bản của mình</h2>
+<div class="giay"><p class="noi">Phỏng vấn tôi để viết CLAUDE.md cho dự án này. Hỏi từng câu một, tối đa 8 câu, về: công việc, người đọc, thư mục, văn phong, quy tắc số liệu, dữ liệu nhạy cảm, và lỗi tôi hay phải sửa lại. Sau đó viết tối đa 60 dòng, chỉ gồm quy tắc kiểm tra được. Cho tôi xem trước khi lưu.</p><button class="chep" type="button">Chép câu này</button></div><p>Nguồn quy tắc tốt nhất là <strong>những lỗi bạn vừa phải sửa</strong>. Mỗi lần sửa cùng một lỗi đến lần thứ hai, hãy gõ:</p>
+<div class="giay"><p class="noi">Thêm quy tắc này vào CLAUDE.md của dự án: tỷ lệ phần trăm luôn kèm tử số và mẫu số.</p><button class="chep" type="button">Chép câu này</button></div><p>Phải nói rõ &quot;vào CLAUDE.md&quot;. Nếu chỉ nói &quot;hãy nhớ&quot;, Claude lưu vào <strong>bộ nhớ tự động</strong>, là ghi chú riêng trên máy bạn và đồng nghiệp không thấy. Gõ <code>/memory</code> để xem và sửa cả hai loại.</p>
+<h2 id="thu-xem-co-tac-dung-khong">Thử xem có tác dụng không</h2>
+<p>Mở phiên mới, giao một việc mà quy tắc phải lên tiếng, không nhắc lại quy tắc:</p>
+<div class="giay"><p class="noi">Viết hai câu về tỷ lệ phụ nữ tham gia tập huấn trong quý III.</p><button class="chep" type="button">Chép câu này</button></div><p>Kết quả đúng có dạng &quot;240 trên 421 người (57,0%)&quot; kèm nguồn. Nếu không đạt, sửa quy tắc cho cụ thể hơn, hoặc bớt các dòng khác.</p>
+<h2 id="gioi-han">Giới hạn</h2>
+<p>CLAUDE.md là <strong>lời dặn</strong>, không phải ổ khoá. Claude thường làm theo nhưng không bảo đảm. Điều gì tuyệt đối không được xảy ra thì dùng quyền và hook (bài 12).</p>
+<p>Đừng ghi mật khẩu, tên người dân hay số điện thoại vào file này.</p>
+<section class="hoi" aria-label="Câu hỏi tự kiểm tra"><h2>Tự kiểm tra</h2><p class="cau">Quy tắc nào nên có trong CLAUDE.md?</p><div class="chon"><button type="button" data-d="0">Hãy viết thật hay và chuyên nghiệp</button><button type="button" data-d="1">Bản nháp lưu ở 02-dang-lam, tên file có _v1, _v2</button><button type="button" data-d="0">Toàn bộ quy chế tài chính 80 trang</button></div><p class="giai" role="status" hidden><b></b> Quy tắc tốt thì ngắn và nhìn kết quả là biết có theo hay không. Tài liệu dài để ở 04-tham-khao, cần mới đọc.</p></section>
+<div class="xong"><button type="button" class="nut" id="da-xong" aria-pressed="false">Đánh dấu đã học xong</button></div>
+<nav class="lien" aria-label="Bài trước và bài sau"><a href="02-thu-muc-du-an.html"><small>Bài trước</small>Dựng thư mục dự án mà Claude hiểu được</a><a href="04-word-excel-pdf.html"><small>Bài tiếp theo</small>Word, Excel, PDF trong Claude Code</a></nav></article></div></main>
+<footer><p>Phỏng theo <a href="https://github.com/luongnv89/claude-howto" rel="noopener">claude-howto</a> của luongnv89, giấy phép MIT. Tổ chức, nhân vật và số liệu trong bài thực hành đều hư cấu.</p><p>Trang này không phải sản phẩm của Anthropic.</p></footer>
+</body>
+</html>

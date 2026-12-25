@@ -1,0 +1,16 @@
+{
+  "name": "claude-cho-ngo",
+  "private": true,
+  "type": "module",
+  "description": "Giáo trình tiếng Việt: dùng Claude cho công việc NGO và nghiên cứu.",
+  "scripts": {
+    "vendor": "node cong-cu/vendor.mjs",
+    "build": "node cong-cu/build.mjs",
+    "test": "node --test"
+  },
+  "devDependencies": {
+    "@fontsource-variable/phudu": "^5.2.0",
+    "@fontsource/be-vietnam-pro": "^5.2.0",
+    "markdown-it": "15.1.0"
+  }
+}
